@@ -1,0 +1,11 @@
+# This folder also holds one person's usage records, so everything is private
+# except what is named here.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/rates.json
+!/rust/
+!/web/
+/rust/target/
+.DS_Store

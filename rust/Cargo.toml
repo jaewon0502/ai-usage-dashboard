@@ -1,0 +1,33 @@
+[package]
+name = "ai-usage-dashboard"
+version = "7.0.0"
+edition = "2021"
+
+# `ui` is compiled for the browser by `pack`.
+[workspace]
+members = ["api", "ui", "pack"]
+default-members = [".", "api"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+memchr = "2"
+nuri-api = { path = "api" }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+tiny_http = { version = "0.12", default-features = false }
+zstd = { version = "0.13", default-features = false }
+
+[profile.release]
+debug = false
+strip = true
+
+# The browser downloads this one, so size comes first.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = false
